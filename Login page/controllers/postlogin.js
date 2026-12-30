@@ -15,7 +15,7 @@ if(user!=undefined){
         console.log(token)
         res.cookie('jwttoken',token,{maxAge:20000,httpOnly:true})
         res.cookie('useremail',user.email,{maxAge:20000,httpOnly:true})
-        res.send("login successful")
+        res.redirect('/home')
     }else{
         res.send("bhaiya sahi password dalo")
     }

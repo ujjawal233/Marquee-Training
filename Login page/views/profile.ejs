@@ -7,5 +7,19 @@
   </head>
   <body>
     <h1>Welcome to your profile</h1>
+    <h1>This is <%= user.name %> 's profile</h1>
+    <% currentuesrkeorders.forEach((order) => { %>
+      <div>
+        <h1><%= order.coursedetails.coursename %></h1>
+      </div>
+    <% }) %>
+    <script>
+      // Example of using EJS to render dynamic content
+      const userName = "<%= user.name %>";
+      const userEmail = "<%= user.email %>";
+
+      document.write(`Hello, ${userName}!`);
+      document.write(`Your email is: ${userEmail}`);
+    </script>
   </body>
 </html>

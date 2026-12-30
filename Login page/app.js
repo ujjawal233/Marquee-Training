@@ -6,6 +6,7 @@ const coursesdata = fs.readFileSync('courses.json','utf-8')
 const team = fs.readFileSync('teammembers.json','utf-8')
 //const registerpage = fs.readFileSync("register.html",'utf-8')
 const users = fs.readFileSync('users.json','utf-8')
+const orders = fs.readFileSync('orders.json','utf-8')
 //const loginpage = fs.readFileSync('login.html','utf-8')
 //const profilepage = fs.readFileSync('profile.html','utf-8')
 const cookieparser = require('cookie-parser')
@@ -67,8 +68,20 @@ res.send(sendkarnewalaobject)
 
 
 server.get('/profile',(req,res)=>{
-    res.render('profile.ejs')
+    let wopuraobj = jwt.verify(req.cookies.jwttoken,chabi)
+    let user = JSON.parse(users).find(user=>user.email == wopuraobj.email)
+    let currentuserkeorders = JSON.parse(orders).filter(ords=>ords.userid == user.id)
+    console.log(currentuserkeorders)
+    currentuserkeorders.forEach((order)=>{
+        let currentcourse = JSON.parse(coursesdata).find(crs=>crs.courseid == order.courseid)
+        order.coursedetails = currentcourse
+    })
+    console.log(currentuserkeorders)
+    
+    res.render('profile.ejs', { user, currentuserkeorders })
 })
+
+
 
 server.get('/login',(req,res)=>{
     res.render('login.ejs')
